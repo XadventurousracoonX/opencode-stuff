@@ -7,7 +7,7 @@ Custom Opencode Commands is a list of custom commands I use for Opencode.
 Paste this into your Opencode instance to install all of the commabds
 
 ```bash
-Install all commands from gitlab.com/xsquiddokidx/custom-opencode-commands/ globally.
+Install all commands from gitlab.com/xsquiddokidx/custom-opencode-commands/ globally. Install all dependencies too.
 ```
 
 ## Contributing
