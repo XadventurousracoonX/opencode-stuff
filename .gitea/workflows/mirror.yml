@@ -1,0 +1,48 @@
+name: Mirror to GitHub and GitLab
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - '**'
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Required so git push doesn't fail on a shallow clone
+
+      - name: Create GitHub App installation token
+        id: github-app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ vars.GH_OWNER }}
+          repositories: ${{ vars.GH_REPO }}
+          permission-contents: write
+          github-api-url: https://api.github.com # Required on Gitea (otherwise targets Gitea's API)
+
+      - name: Push to GitHub as App
+        env:
+          GH_TOKEN: ${{ steps.github-app-token.outputs.token }}
+          GH_OWNER: ${{ vars.GH_OWNER }}
+          GH_REPO: ${{ vars.GH_REPO }}
+        run: |
+          git push --force --prune "https://x-access-token:${GH_TOKEN}@github.com/${GH_OWNER}/${GH_REPO}.git" \
+            "refs/heads/*:refs/heads/*" \
+            "refs/tags/*:refs/tags/*"
+
+      - name: Push to GitLab as App/Bot
+        env:
+          GL_TOKEN: ${{ secrets.GL_ACCESS_TOKEN }}
+          GL_HOST: ${{ vars.GL_HOST || 'gitlab.com' }}
+          GL_PROJECT_PATH: ${{ vars.GL_PROJECT_PATH }} # e.g. my-group/my-repo
+        run: |
+          git push --force --prune "https://oauth2:${GL_TOKEN}@${GL_HOST}/${GL_PROJECT_PATH}.git" \
+            "refs/heads/*:refs/heads/*" \
+            "refs/tags/*:refs/tags/*"
