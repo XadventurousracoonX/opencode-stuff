@@ -1,10 +1,10 @@
-# Custom Opencode Commands
+# Custom Opencode Stuff
 
-Custom Opencode Commands is a list of custom commands I use for Opencode.
+Custom Opencode Stuff is a collection of custom commands and skills I use for Opencode.
 
 ## Installation
 
-Paste this into your Opencode instance to install all of the commabds
+Paste this into your Opencode instance to install all of the items
 
 ```bash
 Install all commands from gitlab.com/xsquiddokidx/opencode-stuff/ globally. Install all dependencies too.
