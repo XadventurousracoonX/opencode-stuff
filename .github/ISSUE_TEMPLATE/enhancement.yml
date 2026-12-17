@@ -1,0 +1,34 @@
+name: Enhancement
+description: Enhancement of a skill
+title: "[Skill Enhancement] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill you want enhanced
+      options:
+      - Audit
+      - Skill-Maker
+    validations:
+      required: true
+  - type: md
+    id: enhancement
+    attributes:
+      label: Enhancement
+      description: What you want enhanced
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: I Checked the Changelog
+      description: By checking this box, you agree that you read the changelog and didn't find your enhancement
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: I want my username in the Changelog
+      description: By checking this box, you agree to let your username be put into the changelog. Format will be: (Shoutout to @username for this idea!)

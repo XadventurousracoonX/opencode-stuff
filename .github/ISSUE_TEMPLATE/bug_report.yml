@@ -1,0 +1,50 @@
+name: Bug report
+description: A bug found with one of the skills / commands I made
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please make sure that your bug hasn't been reported by searching through the issues tab.
+  - type: input
+    id: skill-command
+    attributes:
+      label: Skill / Command
+      description: "The Skill or Command you found a bug with, include version number"
+      placeholder: "e.g. Audit v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: issue
+    attributes:
+      label: The issue you found
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cli
+    attributes:
+      label: CLI Used
+      options:
+        - Opencode
+        - Claude
+        - Gemini CLI
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: The AI model you used
+    validations:
+      required: true
+
+  - type: input
+    id: replication
+    attributes:
+      label: Steps to replicate
+    validations:
+      required: true

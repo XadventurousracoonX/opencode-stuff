@@ -1,0 +1,19 @@
+name: New Skill
+description: Request for a new skill
+title: "[New Skill] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A description of what you want the skill to do
+    validations:
+      required: true
+
+  - type: textarea
+    id: useful
+    attributes:
+      label: Why it's useful
+      placeholder: "It's useful because..."
+    validations:
+      required: true
