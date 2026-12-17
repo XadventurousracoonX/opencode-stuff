@@ -7,7 +7,7 @@ Custom Opencode Stuff is a collection of custom commands and skills I use for Op
 Paste this into your Opencode instance to install all of the items
 
 ```bash
-Install all commands from gitlab.com/xsquiddokidx/opencode-stuff/ globally. Install all dependencies too.
+Install all items from gitlab.com/xsquiddokidx/opencode-stuff/ globally. Install all dependencies too.
 ```
 
 ## Contributing
